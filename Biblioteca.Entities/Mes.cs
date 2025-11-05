@@ -28,7 +28,7 @@ namespace Biblioteca.Entities
         }
         public string GetName()
         {
-            return string.Join(": ", this.GetName(), Nombre);
+            return string.Join(": ", "Mes", Nombre);
         }
         #endregion
     }

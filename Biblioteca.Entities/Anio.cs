@@ -35,6 +35,10 @@ namespace Biblioteca.Entities
                 throw new ArgumentException("El año dbe ser mayor a 0.");
             Numero = anio;
         }
+        public string GetName()
+        {
+            return string.Join(": ", "Año", Numero.ToString());
+        }
         #endregion
     }
 }

@@ -40,9 +40,17 @@ namespace Biblioteca.WebApi.Controllers.Admin
         {
             var id = User.FindFirst("Id").Value.ToString();
             var user = _userManager.FindByIdAsync(id).Result;
-            if (_userManager.IsInRoleAsync(user, "Administrador").Result)
+            try
             {
-                return Ok(_mapper.Map<IList<CuotaPorSocioResponseDto>>(_coutaPorSocio.GetAll().Where(c => c.IdSocio == idSocio).ToList()));
+                if (_userManager.IsInRoleAsync(user, "Administrador").Result)
+                {
+                    return Ok(_mapper.Map<IList<CuotaPorSocioResponseDto>>(_coutaPorSocio.GetAll().Where(c => c.IdSocio == idSocio).ToList()));
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
             }
             return Unauthorized();
         }

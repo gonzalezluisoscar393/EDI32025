@@ -1,5 +1,6 @@
 ﻿using Biblioteca.Abstactions;
 using System.ComponentModel.DataAnnotations.Schema;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Biblioteca.Entities
 {
@@ -36,7 +37,11 @@ namespace Biblioteca.Entities
             if (caducaEn < DateTime.Now)
                 throw new ArgumentException("La caducidad debe ser mayor a la fecha actual.");
             CaducaEn = caducaEn;
-        }        
+        }
+        public string GetName()
+        {
+            return string.Join(", ", Mes.GetName(), Anio.GetName(), Valor.ToString());
+        }
         #endregion
     }
 }
