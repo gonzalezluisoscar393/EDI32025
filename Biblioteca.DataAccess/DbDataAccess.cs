@@ -13,6 +13,11 @@ namespace Biblioteca.DataAccess
         public virtual DbSet<Genero> Generos { get; set; }
         public virtual DbSet<AutorPorLibro> AutoresPorLibros { get; set; }
         public virtual DbSet<GeneroPorLibro> GenerosPorLibros { get; set; }
+        public virtual DbSet<Anio> Anios { get; set; }
+        public virtual DbSet<Mes> Meses { get; set; }
+        public virtual DbSet<Cuota> Cuotas { get; set; }
+        public virtual DbSet<Socio> Socios { get; set; }
+        public virtual DbSet<CuotaPorSocio> CoutasPorSocios { get; set; }
         public DbDataAccess(DbContextOptions<DbDataAccess> options) : base(options) { }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) => optionsBuilder.LogTo(Console.WriteLine).EnableDetailedErrors();
         protected override void OnModelCreating(ModelBuilder modelBuilder)

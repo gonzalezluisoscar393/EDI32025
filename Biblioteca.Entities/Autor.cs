@@ -14,15 +14,47 @@ namespace Biblioteca.Entities
         {
             AutoresPorLibros = new HashSet<AutorPorLibro>();
         }
+        #region Properties
         public int Id { get; set; }
         [StringLength(30)]
-        public string Nombre { get; set; }
+        public string Nombre { get; private set; }
         [StringLength(30)]
-        public string Apellido { get; set; }
+        public string Apellido { get; private set; }
         [DataType(DataType.EmailAddress)]
-        public string Email { get; set; }
+        public string Email { get; private set; }
         [DataType(DataType.Date)]
-        public DateTime FechaNacimiento { get; set; }
+        public DateTime FechaNacimiento { get; private set; }
+        #endregion
+
+        #region Virtual
         public virtual ICollection<AutorPorLibro> AutoresPorLibros { get; set; }
+        #endregion
+
+        #region setters y getters
+        public void SetNombre(string nombre)
+        {
+            if (string.IsNullOrWhiteSpace(nombre))
+                throw new ArgumentException("El nombre del autor no puede estar vacío.");
+            Nombre = nombre;
+        }
+
+        public void SetApellido(string apellido)
+        {
+            if (string.IsNullOrWhiteSpace(apellido))
+                throw new ArgumentException("El apellido del autor no puede estar vacío.");
+            Apellido = apellido;
+        }
+        public void SetEmail(string mail)
+        {
+            if (string.IsNullOrWhiteSpace(mail) || (!mail.Contains("@") && !mail.Contains(".com")))
+                throw new ArgumentException("El email del autor no puede estar vacío o contener un @.");
+            Email = mail;
+        }
+
+        public string GetCompleteName()
+        {
+            return string.Join(", ", Apellido, Nombre);
+        }
+        #endregion
     }
 }

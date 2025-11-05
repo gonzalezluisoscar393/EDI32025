@@ -25,6 +25,22 @@ namespace Biblioteca.WebApi.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Biblioteca.Entities.Anio", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Anios");
+                });
+
             modelBuilder.Entity("Biblioteca.Entities.Autor", b =>
                 {
                     b.Property<int>("Id")
@@ -76,6 +92,80 @@ namespace Biblioteca.WebApi.Migrations
                     b.HasIndex("IdLibro");
 
                     b.ToTable("AutoresPorLibros");
+                });
+
+            modelBuilder.Entity("Biblioteca.Entities.CoutaPorSocio", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AnioId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("FechaPago")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("IdCouta")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdSocio")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("MesId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Recargo")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Total")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Valor")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AnioId");
+
+                    b.HasIndex("IdCouta");
+
+                    b.HasIndex("IdSocio");
+
+                    b.HasIndex("MesId");
+
+                    b.ToTable("CoutasPorSocios");
+                });
+
+            modelBuilder.Entity("Biblioteca.Entities.Cuota", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CaducaEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("IdAnio")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdMes")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Valor")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdAnio");
+
+                    b.HasIndex("IdMes");
+
+                    b.ToTable("Cuotas");
                 });
 
             modelBuilder.Entity("Biblioteca.Entities.Editorial", b =>
@@ -163,6 +253,23 @@ namespace Biblioteca.WebApi.Migrations
                     b.HasIndex("IdEditorial");
 
                     b.ToTable("Libros");
+                });
+
+            modelBuilder.Entity("Biblioteca.Entities.Mes", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Meses");
                 });
 
             modelBuilder.Entity("Biblioteca.Entities.MicrosoftIdentity.Role", b =>
@@ -375,6 +482,49 @@ namespace Biblioteca.WebApi.Migrations
                     b.ToTable("UserToken", (string)null);
                 });
 
+            modelBuilder.Entity("Biblioteca.Entities.Socio", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Apellido")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("FechaBaja")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("FechaIngreso")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("FechaNacimiento")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("TelefonoFijo")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TelefonoMovil")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Socios");
+                });
+
             modelBuilder.Entity("Biblioteca.Entities.AutorPorLibro", b =>
                 {
                     b.HasOne("Biblioteca.Entities.Autor", "Autor")
@@ -392,6 +542,52 @@ namespace Biblioteca.WebApi.Migrations
                     b.Navigation("Autor");
 
                     b.Navigation("Libro");
+                });
+
+            modelBuilder.Entity("Biblioteca.Entities.CoutaPorSocio", b =>
+                {
+                    b.HasOne("Biblioteca.Entities.Anio", null)
+                        .WithMany("CoutasPorSocios")
+                        .HasForeignKey("AnioId");
+
+                    b.HasOne("Biblioteca.Entities.Cuota", "Cuota")
+                        .WithMany("CoutasPorSocios")
+                        .HasForeignKey("IdCouta")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Biblioteca.Entities.Socio", "Socio")
+                        .WithMany("CoutasPorSocios")
+                        .HasForeignKey("IdSocio")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Biblioteca.Entities.Mes", null)
+                        .WithMany("CoutasPorSocios")
+                        .HasForeignKey("MesId");
+
+                    b.Navigation("Cuota");
+
+                    b.Navigation("Socio");
+                });
+
+            modelBuilder.Entity("Biblioteca.Entities.Cuota", b =>
+                {
+                    b.HasOne("Biblioteca.Entities.Anio", "Anio")
+                        .WithMany()
+                        .HasForeignKey("IdAnio")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Biblioteca.Entities.Mes", "Mes")
+                        .WithMany()
+                        .HasForeignKey("IdMes")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Anio");
+
+                    b.Navigation("Mes");
                 });
 
             modelBuilder.Entity("Biblioteca.Entities.GeneroPorLibro", b =>
@@ -475,9 +671,19 @@ namespace Biblioteca.WebApi.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Biblioteca.Entities.Anio", b =>
+                {
+                    b.Navigation("CoutasPorSocios");
+                });
+
             modelBuilder.Entity("Biblioteca.Entities.Autor", b =>
                 {
                     b.Navigation("AutoresPorLibros");
+                });
+
+            modelBuilder.Entity("Biblioteca.Entities.Cuota", b =>
+                {
+                    b.Navigation("CoutasPorSocios");
                 });
 
             modelBuilder.Entity("Biblioteca.Entities.Editorial", b =>
@@ -495,6 +701,16 @@ namespace Biblioteca.WebApi.Migrations
                     b.Navigation("AutoresPorLibros");
 
                     b.Navigation("GenerosPorLibros");
+                });
+
+            modelBuilder.Entity("Biblioteca.Entities.Mes", b =>
+                {
+                    b.Navigation("CoutasPorSocios");
+                });
+
+            modelBuilder.Entity("Biblioteca.Entities.Socio", b =>
+                {
+                    b.Navigation("CoutasPorSocios");
                 });
 #pragma warning restore 612, 618
         }
