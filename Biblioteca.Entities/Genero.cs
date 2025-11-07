@@ -2,7 +2,7 @@
 
 namespace Biblioteca.Entities
 {
-    public class Genero : IEntidad
+    public class Genero : IEntidad, IClassMethods
     {
         public Genero()
         {
@@ -24,9 +24,9 @@ namespace Biblioteca.Entities
                 throw new ArgumentException("El nombre del autor no puede estar vacío.");
             Nombre = nombre;
         }
-        public string GetName()
+        public string GetClassName()
         {
-            return string.Join(": ", this.GetName(), Nombre);
+            return string.Join(": ", this.GetType().BaseType.Name, Nombre);
         }
         #endregion
     }

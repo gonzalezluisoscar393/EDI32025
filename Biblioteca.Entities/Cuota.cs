@@ -4,7 +4,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Biblioteca.Entities
 {
-    public class Cuota : IEntidad
+    public class Cuota : IEntidad, IClassMethods
     {
         public Cuota()
         {
@@ -38,9 +38,9 @@ namespace Biblioteca.Entities
                 throw new ArgumentException("La caducidad debe ser mayor a la fecha actual.");
             CaducaEn = caducaEn;
         }
-        public string GetName()
+        public string GetClassName()
         {
-            return string.Join(", ", Mes.GetName(), Anio.GetName(), Valor.ToString());
+            return string.Join(": ", Anio.GetClassName(), Mes.GetClassName(), this.GetType().BaseType.Name,  Valor.ToString());
         }
         #endregion
     }

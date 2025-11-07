@@ -8,6 +8,6 @@
         public decimal Valor { get; set; }
         public decimal Recargo { get; set; }
         public decimal Total { get; set; }
-        public DateTime? FechaPago { get; set; }
+        public string? FechaPago { get; set; }
     }
 }

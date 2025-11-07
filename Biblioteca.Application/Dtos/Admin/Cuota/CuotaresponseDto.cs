@@ -9,5 +9,6 @@ namespace Biblioteca.Application.Dtos.Admin.Cuota
         public string CaducaEn { get; set; }
         public string Mes { get; set; }
         public string Anio { get; set; }
+        public string Informacion { get; set; }
     }
 }

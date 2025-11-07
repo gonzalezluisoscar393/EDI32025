@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Biblioteca.Entities
 {
-    public class Libro : IEntidad
+    public class Libro : IEntidad, IClassMethods
     {
         public Libro()
         {
@@ -34,9 +34,9 @@ namespace Biblioteca.Entities
                 throw new ArgumentException("El nombre del autor no puede estar vacío.");
             Nombre = nombre;
         }
-        public string GetName()
+        public string GetClassName()
         {
-            return string.Join(": ", this.GetName(), Nombre);
+            return string.Join(": ", this.GetType().BaseType.Name, Nombre);
         }
         #endregion
     }

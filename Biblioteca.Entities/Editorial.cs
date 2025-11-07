@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Biblioteca.Entities
 {
-    public class Editorial : IEntidad
+    public class Editorial : IEntidad, IClassMethods
     {
         public Editorial()
         {
@@ -29,6 +29,11 @@ namespace Biblioteca.Entities
         public string GetName()
         {
             return string.Join(": ", this.GetName(), Nombre);
+        }
+
+        public string GetClassName()
+        {
+            return string.Join(": ", this.GetType().BaseType.Name, Nombre);
         }
         #endregion
     }

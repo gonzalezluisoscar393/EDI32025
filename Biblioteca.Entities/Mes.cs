@@ -2,7 +2,7 @@
 
 namespace Biblioteca.Entities
 {
-    public class Mes : IEntidad
+    public class Mes : IEntidad, IClassMethods
     {
         public Mes()
         {
@@ -29,6 +29,11 @@ namespace Biblioteca.Entities
         public string GetName()
         {
             return string.Join(": ", "Mes", Nombre);
+        }
+
+        public string GetClassName()
+        {
+            return string.Join(": ", this.GetType().BaseType.Name, Nombre);
         }
         #endregion
     }

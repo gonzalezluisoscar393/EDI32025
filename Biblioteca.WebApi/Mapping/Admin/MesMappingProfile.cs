@@ -8,7 +8,8 @@ namespace Biblioteca.WebApi.Mapping.Admin
     {
         public MesMappingProfile()
         {
-            CreateMap<Mes, MesResponseDto>();
+            CreateMap<Mes, MesResponseDto>().
+                ForMember(dest => dest.Nombre, ori => ori.MapFrom(src => src.GetClassName()));
             CreateMap<MesRequestDto, Mes>().ConstructUsing(dto => new Mes(dto.Nombre)); ;
         }
     }
