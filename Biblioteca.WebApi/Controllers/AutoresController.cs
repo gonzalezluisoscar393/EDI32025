@@ -35,6 +35,7 @@ namespace Biblioteca.WebApi.Controllers
 
         [HttpGet]
         [Route("All")]
+        [Authorize(Roles = "Administrador, Cliente")]
         public async Task<IActionResult> All()
         {
             var id = User.FindFirst("Id").Value.ToString();
@@ -50,6 +51,7 @@ namespace Biblioteca.WebApi.Controllers
 
         [HttpGet]
         [Route("ById")]
+        [Authorize(Roles = "Administrador, Cliente")]
         public async Task<IActionResult> ById(int? Id)
         {
             if (!Id.HasValue)
@@ -65,6 +67,7 @@ namespace Biblioteca.WebApi.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Crear(AutorRequestDto autorRequestDto)
         {
             if (!ModelState.IsValid) 
@@ -75,6 +78,7 @@ namespace Biblioteca.WebApi.Controllers
         }
 
         [HttpPut]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Editar(int? Id, AutorRequestDto autorRequestDto)
         {
             if (!Id.HasValue)
@@ -90,6 +94,7 @@ namespace Biblioteca.WebApi.Controllers
         }
 
         [HttpDelete]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Borrar(int? Id)
         {
             if (!Id.HasValue)

@@ -28,6 +28,7 @@ namespace Biblioteca.WebApi.Controllers
 
         [HttpGet]
         [Route("All")]
+        [Authorize(Roles = "Cliente")]
         public async Task<IActionResult> All()
         {
             return Ok(_mapper.Map<IList<EditorialResponseDto>>(_editorial.GetAll()));
